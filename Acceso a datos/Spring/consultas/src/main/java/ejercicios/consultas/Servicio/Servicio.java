@@ -6,6 +6,7 @@ import ejercicios.consultas.Repositorios.ClienteRepositorio;
 import ejercicios.consultas.Repositorios.CocheRepositorio;
 import ejercicios.consultas.Repositorios.RevisionRepositorio;
 import ejercicios.consultas.records.ClienteResumen;
+import ejercicios.consultas.records.CocheRecord;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
@@ -41,7 +42,7 @@ public class Servicio {
         return cocheRepositorio.cochesConMenosRevisiones();
     }
 
-    public List<String> revisionesPorCoche() {
+    public List<CocheRecord> revisionesPorCoche() {
         return cocheRepositorio.infoCoches();
     }
 

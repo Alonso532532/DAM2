@@ -24,7 +24,7 @@ public interface RevisionRepositorio extends JpaRepository<Revision, String> {
 //    @Query("SELECT cl.id, cl.nif, cl.nombre, cl.direccion, cl.ciudad, cl.telefono, COUNT(c), SUM(c.precio) FROM Cliente cl JOIN cl.coches c WHERE cl.id = (SELECT r.coche_id.cliente_id.id FROM Revision r WHERE r.codigo = :codigo) GROUP BY cl.id")
 //    Optional<String> clientePropietarioRevisionInfo(@Param("codigo") String codigo);
 
-    @Query("SELECT new ejercicios.consultas.records.ClienteResumen(cl, COUNT(c), SUM(c.precio)) FROM Cliente cl JOIN cl.coches c WHERE cl.id = (SELECT r.coche_id.cliente_id.id FROM Revision r WHERE r.codigo = :codigo) GROUP BY cl.id")
+    @Query("SELECT new ejercicios.consultas.records.CocheRecord(cl, COUNT(c), SUM(c.precio)) FROM Cliente cl JOIN cl.coches c WHERE cl.id = (SELECT r.coche_id.cliente_id.id FROM Revision r WHERE r.codigo = :codigo) GROUP BY cl.id")
     Optional<ClienteResumen> clientePropietarioRevisionInfo(@Param("codigo") String codigo);
 
 }

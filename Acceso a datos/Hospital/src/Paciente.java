@@ -66,4 +66,5 @@ public class Paciente implements Comparable<Paciente>{
                 ", edad=" + edad +
                 '}';
     }
+
 }

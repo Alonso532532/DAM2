@@ -1,31 +1,23 @@
 import java.time.LocalDateTime;
 import java.util.*;
+import java.util.stream.Collectors;
 
 public class Hospital {
-    static void main() {
+    static void main(String[] args) {
         Queue<Paciente> cola = new PriorityQueue<>(obtenerPacientes());
 
-        System.out.println("Paciente de prioridad 1 con más edad");
-        System.out.println(cola.stream().filter(p -> p.getGravedad()==1).max(Comparator.comparing(Paciente::getEdad)).orElseThrow(()->new RuntimeException("No hay")));
+        String[] texto = "hola que tal estas alfonso como estas tio yo estoy bidne y tu me alegro como estas tio".split(" ");
 
-        System.out.print("Suma edades: ");
-        System.out.println(cola.stream().mapToInt(Paciente::getEdad).reduce(Integer::sum).getAsInt());
+        Map<String, Long> veces = Arrays.stream(texto).collect(Collectors.groupingBy(s -> s, Collectors.counting()));
+        System.out.println(veces);
 
-        System.out.print("Media de gravedad: ");
-        System.out.println(cola.stream().mapToInt(Paciente::getGravedad).average().getAsDouble());
+        veces.entrySet().stream().filter((k) -> k.getValue() > 1).forEach(k-> System.out.println(k.getValue()));
 
-        Map<String, Integer> mapa = new HashMap<>();
-
-        cola.forEach(paciente -> {
-            mapa.put(paciente.getNombre(), mapa.get(paciente.getNombre())==null?1:mapa.get(paciente.getNombre())+1);
-        });
-
-        System.out.println(mapa);
+        Double veces2 = Arrays.stream(texto).collect(Collectors.groupingBy(s -> s, Collectors.counting())).entrySet().stream().collect(Collectors.averagingInt(a-> Math.toIntExact(a.getValue())));
+        System.out.println(veces2);
 
 
-//        while (!cola.isEmpty()) {
-//            System.out.println(cola.poll());
-//        }
+
     }
 
     public static List<Paciente> obtenerPacientes() {

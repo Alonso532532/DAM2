@@ -93,9 +93,12 @@ public class MecanicoApplication implements CommandLineRunner {
 				default -> System.out.println("Opción no válida.");
 			}
 		}
+
+		clienteRepositorio.delete(clienteRepositorio.findById(1L).get());
 		clienteRepositorio.findAll().forEach(System.out::println);
 		cocheRepositorio.findAll().forEach(System.out::println);
 		revisionRepositorio.findAll().forEach(System.out::println);
+		//21PMQbI
 	}
 	private static String leer(Scanner teclado, String mensaje) {
 		System.out.print(mensaje);

@@ -28,7 +28,7 @@ public class Coche {
     Cliente cliente_id;
 
     @ToString.Exclude
-    @OneToMany(mappedBy = "coche_id")
+    @OneToMany(mappedBy = "coche_id", cascade = CascadeType.REMOVE)
     @Builder.Default
     List<Revision> revisiones = new ArrayList<>();
 }

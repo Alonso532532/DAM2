@@ -93,7 +93,6 @@ public class Cliente {
             out.close();
 
             byte[] bytes = out.toByteArray();
-
             socket.send(new DatagramPacket(bytes, bytes.length, InetAddress.getByName("127.0.0.1"), 5322));
         } catch (IOException e) {
             throw new RuntimeException(e);

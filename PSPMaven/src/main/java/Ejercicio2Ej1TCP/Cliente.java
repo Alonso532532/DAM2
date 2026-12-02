@@ -29,8 +29,10 @@ public class Cliente {
 
                     if (resp.equals("I")){
 
-                        String nombre = in.nextLine();
-                        Files.write(Path.of("src/main/java/Ejercicio2Ej1TCP/imagenesCliente/"+nombre), (byte[]) ino.readAllBytes());
+                        Imagen imagen = (Imagen) ino.readObject();
+                        System.out.println("Imagen ["+imagen.getNombre()+"] descargada");
+
+                        Files.write(Path.of("src/main/java/Ejercicio2Ej1TCP/ImagenesCliente/"+imagen.getNombre()), imagen.getBytes());
 
                     }
                 }
@@ -45,6 +47,8 @@ public class Cliente {
         } catch (UnknownHostException e) {
             throw new RuntimeException(e);
         } catch (IOException e) {
+            throw new RuntimeException(e);
+        } catch (ClassNotFoundException e) {
             throw new RuntimeException(e);
         }
     }

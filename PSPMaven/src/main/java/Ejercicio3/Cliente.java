@@ -2,6 +2,7 @@ package Ejercicio3;
 
 import java.io.IOException;
 import java.io.ObjectInputStream;
+import java.io.ObjectOutputStream;
 import java.io.PrintWriter;
 import java.net.InetAddress;
 import java.net.Socket;
@@ -14,6 +15,7 @@ public class Cliente {
 
             Scanner in = new Scanner(socket.getInputStream());
             PrintWriter out = new PrintWriter(socket.getOutputStream(), true);
+            ObjectInputStream ino = new ObjectInputStream(socket.getInputStream());
 
             Scanner sc = new Scanner(System.in);
 
@@ -24,7 +26,12 @@ public class Cliente {
 
                     resp = in.nextLine();
 
-                    if (!resp.equals("0")) System.out.println(resp);
+                    if (!resp.equals("0") && !resp.equals("L")) System.out.println(resp);
+
+                    if (resp.equals("L")) {
+                        Libro libro = (Libro) ino.readObject();
+                        System.out.println(libro);
+                    }
 
                 }
 
@@ -38,6 +45,8 @@ public class Cliente {
             }
 
         } catch (IOException e) {
+            throw new RuntimeException(e);
+        } catch (ClassNotFoundException e) {
             throw new RuntimeException(e);
         }
     }

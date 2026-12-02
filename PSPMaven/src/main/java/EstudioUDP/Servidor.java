@@ -19,6 +19,7 @@ public class Servidor {
             socket = new DatagramSocket(5322);
             while (true) {
                 if (recivirTexto().equals("Conexion")) {
+
                     while (true) {
                         enviarTexto("<======== MENU =======>\n" +
                                 "> 1 - Sumar\n" +

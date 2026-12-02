@@ -54,10 +54,10 @@ public class HiloCliente implements Runnable{
                         String nombre = in.nextLine();
 
                         Path path = Path.of("src/main/java/Ejercicio2Ej1TCP/imagenesServidor/" + nombre);
-                        if ( Files.exists(path)) {
+                        if (Files.exists(path)) {
+
                             out.println("I");
-                            out.println(nombre);
-                            outo.write(Files.readAllBytes(path));
+                            outo.writeObject(new Imagen(nombre, Files.readAllBytes(path)));
 
                         } else {
                             out.println("El archivo ["+nombre+"] no existe");

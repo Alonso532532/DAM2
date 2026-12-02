@@ -23,10 +23,10 @@ public class Cliente {
             System.out.println(recivirTexto());
             recivirTexto();
 
-            String op = "";
             String resp = "";
 
-            while (!op.equals("0")){
+            while (true){
+                String op = "";
                 if (!resp.equals("L")) {
                     enviarTexto(op = sc.nextLine());
                 } else {
@@ -42,6 +42,8 @@ public class Cliente {
                     System.out.println("Lista: "+numeros);
                     enviarLista(numeros);
                 }
+
+                if (op.equals("0")) break;
 
                 resp = "";
 
@@ -86,12 +88,13 @@ public class Cliente {
     static void enviarLista(List<Integer> lista){
         ByteArrayOutputStream out = new ByteArrayOutputStream();
         try {
-            ObjectOutputStream oout = new ObjectOutputStream(out);
-            oout.writeObject(lista);
+            ObjectOutputStream outo = new ObjectOutputStream(out);
+            outo.writeObject(lista);
             out.close();
+
             byte[] bytes = out.toByteArray();
-            DatagramPacket packet = new DatagramPacket(bytes, bytes.length, InetAddress.getByName("127.0.0.1"), 5322);
-            socket.send(packet);
+
+            socket.send(new DatagramPacket(bytes, bytes.length, InetAddress.getByName("127.0.0.1"), 5322));
         } catch (IOException e) {
             throw new RuntimeException(e);
         }

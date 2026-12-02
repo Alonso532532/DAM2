@@ -21,9 +21,9 @@ public class Servidor {
                 if (recivirTexto().equals("Conexion")) {
                     while (true) {
                         enviarTexto("<======== MENU =======>\n" +
-                                "> 1- Sumar\n" +
-                                "> 2- Restar\n" +
-                                "> 0- Salir");
+                                "> 1 - Sumar\n" +
+                                "> 2 - Restar\n" +
+                                "> 0 - Salir");
 
                         enviarTexto("0");
                         String resp = recivirTexto();
@@ -73,14 +73,15 @@ public class Servidor {
 
     static String recivirTexto(){
         byte[] bytes = new byte[1024];
-        DatagramPacket paquete = new DatagramPacket(bytes, bytes.length);
+        DatagramPacket packet = new DatagramPacket(bytes, bytes.length);
         try {
-            socket.receive(paquete);
+
+            socket.receive(packet);
+            return new String(packet.getData()).trim();
+
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
-        System.out.println(new String(paquete.getData()).trim());
-        return new String(paquete.getData()).trim();
     }
 
     static List<Integer> recivirLista(){
@@ -90,13 +91,11 @@ public class Servidor {
         try {
             socket.receive(packet);
 
-            ByteArrayInputStream in = new ByteArrayInputStream(packet.getData());
-            ObjectInputStream oin = new ObjectInputStream(in);
-
-            List<Integer> lista = (List<Integer>) oin.readObject();
+            ByteArrayInputStream in = new ByteArrayInputStream(bytes);
+            ObjectInputStream ino = new ObjectInputStream(in);
             in.close();
-            return lista;
 
+            return (List<Integer>) ino.readObject();
         } catch (IOException | ClassNotFoundException e) {
             throw new RuntimeException(e);
         }

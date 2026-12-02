@@ -10,7 +10,9 @@ public class Servidor {
         try(ServerSocket socket = new ServerSocket(5322)) {
 
             while (true) {
-                new Thread(new HiloCliente(socket.accept())).start();
+                Socket cliente = socket.accept();
+                new Thread(new HiloCliente(cliente)).start();
+                System.out.println("Cliente aceptado, info: \n"+cliente.toString());
             }
 
         } catch (IOException e) {

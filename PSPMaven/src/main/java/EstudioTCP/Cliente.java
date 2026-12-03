@@ -17,6 +17,7 @@ public class Cliente {
 
             Scanner in = new Scanner(socket.getInputStream());
             ObjectOutputStream outo = new ObjectOutputStream(socket.getOutputStream());
+            outo.flush();
             PrintWriter out = new PrintWriter(socket.getOutputStream(), true);
 
             Scanner sc = new Scanner(System.in);

@@ -4,7 +4,6 @@ import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
 
 class HomeScreen extends StatefulWidget {
-   
   const HomeScreen({super.key});
 
   @override
@@ -13,66 +12,89 @@ class HomeScreen extends StatefulWidget {
 
 class _HomeScreenState extends State<HomeScreen> {
 
+  final controller = ScrollController();
   bool isLoading = false;
+  int pagina = 1;
 
   @override
   void initState() {
     super.initState();
+    
+    final rickmortyProvider = RickmortyProvider();
+    rickmortyProvider.obtenerPersonajes(pagina);
 
-    isLoading = true;
-    setState(() {
-      
-    });
-    RickmortyProvider().obtenerPersonajes();
-    isLoading = false;
-    setState(() {
-      
-    });
+    controller.addListener(() async {
+      if (controller.position.pixels == controller.position.maxScrollExtent){
+        setState(() {
+          isLoading = true;
+        });
+          pagina++;
+          await rickmortyProvider.obtenerPersonajes(pagina);
+          setState(() {
+            isLoading = false;
+          });
+      }
+    },);
   }
 
   @override
   Widget build(BuildContext context) {
-
     // Iportante hacerlo aquí
     final rickAndMortyProvider = RickmortyProvider();
 
     return Scaffold(
-      appBar: AppBar(title: Text("Rick & Morty"),centerTitle: true,),
-      body: FutureBuilder(
-        future: rickAndMortyProvider.obtenerPersonajes(), 
-        builder: (context, snapshot) {
-          if (snapshot.hasError){
-            return Center(child: Text("Se a producido un error"));
-          }else if (snapshot.connectionState == ConnectionState.waiting){
-            return Center(child: CircularProgressIndicator.adaptive());
-          }else{
+      appBar: AppBar(title: Text("Rick & Morty"), centerTitle: true),
+      body: SizedBox(
+        height: double.infinity,
+        width: double.infinity,
+        child: rickAndMortyProvider.personajes.isEmpty 
+        ? ListaPersonajes(controller: controller,isLoading: isLoading,rickmortyProvider: rickAndMortyProvider,)
+        : Center(child: CircularProgressIndicator.adaptive(),)
+      ),
+    );
+  }
+}
 
-            final _personajes = rickAndMortyProvider.personajes;
+class ListaPersonajes extends StatelessWidget {
 
-            return  Center(child: GridView.builder(
+  final RickmortyProvider rickmortyProvider;
+  final ScrollController controller;
+  final bool isLoading;
 
-              gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(crossAxisCount: 2, ), 
-              itemCount: _personajes.length,
-              itemBuilder: (context, index) {
-                final personaje = _personajes[index];
-                return GestureDetector(
-                  onTap: () {
-                    context.go("detalle", extra: personaje);
-                  },
-                  child: Card(
-                    child: Column(
-                      children: [
-                        Expanded(child: Image.network(personaje.image)),
-                        Text(personaje.name, style: TextStyle(fontSize: 16, overflow: .ellipsis),)
-                      ],
-                    )
+  const new({super.key, required this.rickmortyProvider, required this.controller, required this.isLoading});
+
+  @override
+  Widget build(BuildContext context) {
+    return GridView.builder(
+      gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+        crossAxisCount: 2,
+      ),
+      itemCount: isLoading 
+      ? rickmortyProvider.personajes.length+2
+      : rickmortyProvider.personajes.length,
+      itemBuilder: (context, index) {
+        if (index<rickmortyProvider.personajes.length){
+          final personaje = rickmortyProvider.personajes[index];
+          return GestureDetector(
+            onTap: () {
+              context.go("detalle", extra: personaje);
+            },
+            child: Card(
+              child: Column(
+                children: [
+                  Expanded(child: Image.network(personaje.image)),
+                  Text(
+                    personaje.name,
+                    style: TextStyle(fontSize: 16, overflow: .ellipsis),
                   ),
-                );
-              },
-              ));
-          }
-        })
-
+                ],
+              ),
+            ),
+          );
+        } else {
+          return Center(child: CircularProgressIndicator.adaptive(),);
+        }
+      },
     );
   }
 }

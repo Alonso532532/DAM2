@@ -27,7 +27,7 @@ class Controller:
         tipos = obtener_tipos()
 
         for tipo in tipos:
-            self.v.campo5.addItem(tipo[1], tipo[0])
+            self.v.campo5.addItem(tipo[1])
 
     def cargar_datos_db(self):
         self.resultado = obtener_piezas()

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="school.secretaria" model="res.groups">
+        <field name="name">Secretario</field>
+        <field name="user_ids" eval="[(4, ref('base.user_admin'))]" />
+    </record>
+
+    <record id="school.conserje" model="res.groups">
+        <field name="name">Conserje</field>
+        <field name="user_ids" eval="[(4, ref('base.user_admin'))]" />
+    </record>
+</odoo>

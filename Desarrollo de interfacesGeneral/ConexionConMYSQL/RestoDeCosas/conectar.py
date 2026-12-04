@@ -1,5 +1,5 @@
 import mysql.connector
-from conectarFormulario import Ui_MainWindow
+from RestoDeCosas.conectarFormulario import Ui_MainWindow
 from PyQt6.QtWidgets import QMainWindow, QApplication, QMessageBox
 
 

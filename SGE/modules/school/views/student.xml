@@ -1,0 +1,136 @@
+<odoo>
+  <data>
+    <!-- explicit list view definition -->
+
+    <!-- Aquí se define la vista -->
+    <record model="ir.ui.view" id="school.student_list">
+      <field name="name">Estudiantes</field>
+      <field name="model">school.student</field>
+      <field name="arch" type="xml">
+        <!-- Top y bottom define por donde crean los elementos -->
+        <!--<list
+        decoration-danger="age &lt; 18" decoration-info="age &gt; 17" editable="bottom">-->
+        <list decoration-danger="age &lt; 18" decoration-info="age &gt; 17">
+          <!-- <list decoration-danger="nationality!=68" decoration-info="nationality==68"> -->
+          <field name="name" />
+          <field name="surname" />
+          <field name="gender" />
+          <field name="dni" />
+          <!-- sum sirve para calcular un total y mostrarlo, también hay avg y otros supongo -->
+          <field name="age" avg="Suma de las edades" />
+          <field name="nationality" />
+        </list>
+      </field>
+    </record>
+
+    <record model="ir.ui.view" id="school.student_form">
+      <field name="name">Estudiantes</field>
+      <field name="model">school.student</field>
+      <field name="arch" type="xml">
+        <!-- Los widgets permiten darle estilos y funciones a algúnos campos -->
+        <form>
+          <!-- Arriba -->
+          <header>
+            <widget name="web_ribbon" title="Aprobado" bg_color="text-bg-success"
+              invisible="not approved or state != '2'" />
+            <field name="state" widget="statusbar" />
+          </header>
+          <div>
+            <button name="regernerar_password" class="oe_start" type="object" icon="fa-user"
+              string="Generar contraseña" />
+          </div>
+          <!-- Los group organizan por columnas -->
+          <group>
+            <group>
+
+              <separator class="text-muted" string="Datos personales" />
+              <field name="name" />
+              <field name="surname" />
+              <field name="gender" />
+              <field name="dni" />
+              <field name="nationality" />
+              <field name="state" />
+              <field name="password" />
+              <field name="photo" widget="image" />
+
+            </group>
+            <!-- <group invisible="state &lt; '2'"> -->
+            <group invisible="state != '2'">
+
+              <separator class="text-muted" string="Datos academicos" />
+              <field name="age" />
+              <field name="level" />
+              <field name="approved" widget="web_ribbon" />
+              <!-- Para decirle que la nota por defecto al hacer una relación usando una tabla intermedia se usa "context" -->
+              <field name="note_ids" colspan="2" context="{'default_note': -1}">
+                <list>
+                  <field name="subject_id"></field>
+                  <field name="note"></field>
+                </list>
+                <!-- Este es el formulario para editar las notas desde alumno, desde la lista del formulario -->
+                <form>
+                  <group>
+                    <!-- 
+                    El domain es una especie de "filter" 
+                     las '' quieren decir que el campo es del subject (el campo al que te refieres), 
+                     el 'level' es el de subject que es una relación 
+                      y student_level es el de note, ya que está puesto en  un field con "name="note_ids""
+                     -->
+                    <field name="subject_id" domain="[('level', '=', student_level)]"></field>
+                    <field name="note"></field>
+                    <field name="level_subject"></field>
+                  </group>
+                </form>
+              </field>
+
+            </group>
+          </group>
+        </form>
+      </field>
+    </record>
+
+    <record model="ir.ui.view" id="school.student_kanvan">
+      <field name="name">Estudiantes kanvan</field>
+      <field name="model">school.student</field>
+      <field name="arch" type="xml">
+        <kanban>
+          <!-- Estos fields se cargan inicialmente y pueden ser utilizados por la lógica del Kanban -->
+          <field name="name" />
+          <field name="id" /> <!-- Es importante añadir el id para el record.id.value posterior -->
+          <field name="photo" />
+          <templates>
+              <t t-name="card" class="flex-row">
+                  <aside class="o_kanban_aside_full">
+                      <field name="photo" widget="image" options="{'img_class': 'o_image_64_contain'}" alt="Foto del estudiante"/>
+                  </aside>
+                  <main class="ms-2">
+                      <div class="fw-bold fs-5">
+                          <field name="name"/> <field name="surname"/>
+                      </div>
+                      <div class="text-muted">
+                          ID: <field name="id"/>
+                      </div>
+                      <div class="text-muted"> 
+                          <i class="fa fa-birthday-cake" title="Edad"/> Edad:
+                          <field name="age"/>
+                      </div>
+                  </main>
+              </t>
+          </templates>
+        </kanban>
+      </field>
+    </record>
+
+    <record model="ir.ui.view" id="school.student_graph">
+      <field name="name">Edad estudiantes</field>
+      <field name="model">school.student</field>
+      <field name="arch" type="xml">
+        <graph string="Qualifications History" type="line">
+          <field name="name" type="row" />
+          <field name="age" type="measure" />
+        </graph>
+      </field>
+    </record>
+
+  </data>
+</odoo>

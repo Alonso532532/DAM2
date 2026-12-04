@@ -1,0 +1,33 @@
+<odoo>
+  <data>
+    <!-- explicit list view definition -->
+
+    <!-- Aquí se define la vista -->
+
+    <record model="ir.ui.view" id="school.note_list">
+      <field name="name">Notas</field>
+      <field name="model">school.note</field>
+      <field name="arch" type="xml">
+        <list>
+          <field name="subject_id" />
+          <field name="student_id" />
+          <field name="note" />
+        </list>
+      </field>
+    </record>
+
+    <record model="ir.ui.view" id="school.note_graph">
+      <field name="name">Notas grafico</field>
+      <field name="model">school.note</field>
+      <field name="arch" type="xml">
+        <graph string="Qualifications History" type="line">
+          <field name="subject_id" type="row" />
+          <field name="subject_id" type="col" />
+          <field name="note" type="measure" />
+        </graph>
+      </field>
+    </record>
+
+
+  </data>
+</odoo>

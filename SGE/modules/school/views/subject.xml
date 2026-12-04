@@ -1,0 +1,23 @@
+<odoo>
+  <data>
+    <!-- explicit list view definition -->
+
+    <!-- Aquí se define la vista -->
+    
+    <record model="ir.ui.view" id="school.subject_list">
+      <field name="name">Asignaturas</field>
+      <field name="model">school.subject</field>
+      <field name="arch" type="xml">
+        <list>
+          <field name="name"/>
+          <field name="level"/>
+          <field name="teacher_id"/>
+          <field name="department_teacher"/>
+          <field name="note_ids"/>
+        </list>
+      </field>
+    </record>
+
+
+  </data>
+</odoo>

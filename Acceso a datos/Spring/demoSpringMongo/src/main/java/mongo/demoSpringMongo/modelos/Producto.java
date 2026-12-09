@@ -15,6 +15,7 @@ import java.util.List;
 @NoArgsConstructor
 @AllArgsConstructor
 @Builder
+// Para cambiar el nombre
 @Document(collection = "productos")
 public class Producto {
     @Id

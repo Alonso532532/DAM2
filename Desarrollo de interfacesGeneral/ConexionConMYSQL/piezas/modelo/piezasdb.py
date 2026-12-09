@@ -16,3 +16,13 @@ def obtener_tipos():
     cursor.execute(sql)
     resultado = cursor.fetchall()
     return resultado
+
+def insertar_registros(nombre, precio, unidades, tipo):
+    con = conectar()
+    cursor = con.cursor()
+    sql = "INSERT INTO piezas (Nombre, Precio, Unidades, Tipo) VALUES (%s,%s,%s,%s)"
+    # Guardo los datos mandados en una sola variable
+    datos = (nombre, precio, unidades, tipo)
+    cursor.execute(sql,datos)
+    # El commit guarda los cambios en la BBDD
+    con.commit()

@@ -4,6 +4,7 @@ from modelo.productosdb import (
     obtener_marcas
 )
 from PyQt6.QtWidgets import QMessageBox       
+from PyQt6.QtCore import QLocale
 
  
 
@@ -79,10 +80,10 @@ class Controller:
         print(self.resultado[self.indice][0])
         self.v.lineEdit.setText(str(self.resultado[self.indice][0]))
         self.v.lineEdit_2.setText(self.resultado[self.indice][1])
-        self.v.lineEdit_3.setText(str(self.resultado[self.indice][2]))
+        self.v.lineEdit_3.setText(QLocale().toString(self.resultado[self.indice][2], 'f',2))
         self.v.lineEdit_4.setText(str(self.resultado[self.indice][3]))
-        self.v.lineEdit_5.setText(str(self.resultado[self.indice][2]*self.resultado[self.indice][3]))
-        self.v.lineEdit_6.setText(str(float(self.v.lineEdit_5.text())*1.21))
+        self.v.lineEdit_5.setText(QLocale().toString(self.resultado[self.indice][2]*self.resultado[self.indice][3], 'f',2))
+        self.v.lineEdit_6.setText(QLocale().toString(float(self.v.lineEdit_5.text().replace(".","").replace(",", "."))*1.21, 'f',2))
 
         self.v.comboBox.setCurrentIndex(self.resultado[self.indice][4]-1)
         self.v.comboBox_2.setCurrentIndex(self.resultado[self.indice][5]-1)

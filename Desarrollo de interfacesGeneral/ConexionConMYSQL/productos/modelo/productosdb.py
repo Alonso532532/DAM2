@@ -24,3 +24,15 @@ def obtener_marcas():
     cursor.execute(sql)
     resultado = cursor.fetchall()
     return resultado
+
+def insertar_registros(producto, precio, ventas, categoria, marca, wifi, bluetooth, estado):
+    con = conectar()
+    cursor = con.cursor()
+
+    sql = "INSERT INTO productos (Producto, Precio, Ventas, Categoria, Marca, Wifi, Bluetooth, Estado) VALUES (%s,%s,%s,%s,%s,%s,%s,%s)"
+    # Guardo los datos mandados en una sola variable
+    datos = (producto, precio, ventas, categoria, marca, wifi, bluetooth, estado)
+    cursor.execute(sql,datos)
+
+    # El commit guarda los cambios en la BBDD
+    con.commit()

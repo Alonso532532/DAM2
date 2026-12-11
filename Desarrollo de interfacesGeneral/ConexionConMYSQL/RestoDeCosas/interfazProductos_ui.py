@@ -215,6 +215,21 @@ class Ui_MainWindow(object):
 
         self.verticalLayout.addLayout(self.horizontalLayout_11)
 
+        self.horizontalLayout_12 = QHBoxLayout()
+        self.horizontalLayout_12.setObjectName(u"horizontalLayout_12")
+        self.pushButton_5 = QPushButton(self.centralwidget)
+        self.pushButton_5.setObjectName(u"pushButton_5")
+
+        self.horizontalLayout_12.addWidget(self.pushButton_5)
+
+        self.pushButton_6 = QPushButton(self.centralwidget)
+        self.pushButton_6.setObjectName(u"pushButton_6")
+
+        self.horizontalLayout_12.addWidget(self.pushButton_6)
+
+
+        self.verticalLayout.addLayout(self.horizontalLayout_12)
+
         MainWindow.setCentralWidget(self.centralwidget)
         self.menubar = QMenuBar(MainWindow)
         self.menubar.setObjectName(u"menubar")
@@ -249,5 +264,7 @@ class Ui_MainWindow(object):
         self.pushButton_2.setText(QCoreApplication.translate("MainWindow", u"<", None))
         self.pushButton_3.setText(QCoreApplication.translate("MainWindow", u">", None))
         self.pushButton_4.setText(QCoreApplication.translate("MainWindow", u">>", None))
+        self.pushButton_5.setText(QCoreApplication.translate("MainWindow", u"A\u00f1adir nuevo", None))
+        self.pushButton_6.setText(QCoreApplication.translate("MainWindow", u"Guardar", None))
     # retranslateUi
 

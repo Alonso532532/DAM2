@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "535678883618",
+    "project_id": "fireflutter-dam-alonso",
+    "storage_bucket": "fireflutter-dam-alonso.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:535678883618:android:6d7c0e2650e9b03515f77b",
+        "android_client_info": {
+          "package_name": "org.iesch.alonso_firebase"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDDWN3PB46vzYGdnUP-hY-KaOMRKSdl988"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

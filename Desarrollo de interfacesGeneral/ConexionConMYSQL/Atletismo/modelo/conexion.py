@@ -7,7 +7,7 @@ def conectar():
             port=3306,
             user="root",
             password="1234",
-            database="piezas"
+            database="atletismo"
         )
     except mysql.connector.Error as error:
         print(error)

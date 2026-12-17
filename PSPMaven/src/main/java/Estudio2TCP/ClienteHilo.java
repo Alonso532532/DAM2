@@ -36,11 +36,11 @@ public class ClienteHilo implements Runnable {
                 switch (op) {
                     case "1":
                         outo.writeObject(new Info("ola 👋", Info.Tipo.MENSAJE));
-                        outo.flush();
+
                         break;
                     case "2":
                         outo.writeObject(new Info("Dame numeros", Info.Tipo.FIN_MENSAJE));
-                        outo.flush();
+
                         List<Integer> nums = new ArrayList<>();
                         while (true) {
                             String num = in.nextLine();
@@ -50,18 +50,18 @@ public class ClienteHilo implements Runnable {
                                 break;
                             }
                             outo.writeObject(new Info("Lista: " + nums, Info.Tipo.FIN_MENSAJE));
-                            outo.flush();
+
                         }
                         outo.writeObject(new Info("Resultado: "+nums.stream().mapToInt(a -> a).sum(), Info.Tipo.MENSAJE));
-                        outo.flush();
+
                         break;
                     case "0":
                         outo.writeObject(new Info("Se acabó", Info.Tipo.DESCONEXION));
-                        outo.flush();
+
                         break;
                     default:
                         outo.writeObject(new Info("Opción inválida", Info.Tipo.MENSAJE));
-                        outo.flush();
+
                 }
 
                 if (op.equals("0")) break;

@@ -56,7 +56,6 @@ class DefaultFirebaseOptions {
     projectId: 'fireflutter-dam-alonso',
     storageBucket: 'fireflutter-dam-alonso.firebasestorage.app',
   );
-
   static const FirebaseOptions ios = FirebaseOptions(
     apiKey: 'AIzaSyD4rnDyIEoCUHObrOYFhAgA7v1V-Zg48t0',
     appId: '1:535678883618:ios:84489aa6d5f08a9f15f77b',

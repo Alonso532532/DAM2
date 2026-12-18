@@ -4,12 +4,16 @@ from modelo.atletismodb import (
 )
 from PyQt6.QtWidgets import QMessageBox
 from PyQt6.QtCore import QLocale, QDate
+from PyQt6.QtGui import QDoubleValidator
 
 class Controller:
 
     def __init__(self, ventana):
 
         self.v = ventana #dentro de def __init__ utilizo ventana. 
+
+        self.v.lineEdit_3.setValidator(QDoubleValidator(0.1, 99.99,2))
+        self.v.lineEdit_4.setValidator(QDoubleValidator(0.1, 99.99,2))
 
         self.indice = 0
 
@@ -80,9 +84,9 @@ class Controller:
 
     def insertar_registro(self):
         insertar_carrera(self.v.lineEdit_2.text(), 
-                           self.v.lineEdit_3.text().replace(",","."), 
-                           self.v.dateEdit.date(),
-                           self.v.lineEdit_4.text().replace(",","."))
+                           self.v.lineEdit_3.text().replace(".","").replace(",","."), 
+                           self.v.dateEdit.date().toString("yyyy-MM-dd"),
+                           self.v.lineEdit_4.text().replace(".","").replace(",","."))
         
         self.resultado = obtener_carreras()
         self.primero()

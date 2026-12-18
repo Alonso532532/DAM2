@@ -13,6 +13,7 @@ class MainWindow(QMainWindow):
         fila5 = QHBoxLayout()
         fila6 = QHBoxLayout()
         fila7 = QHBoxLayout()
+        fila8 = QHBoxLayout()
 
         etiqueta1 = QLabel("Id:")
         etiqueta2 = QLabel("Nombre: ")
@@ -34,6 +35,9 @@ class MainWindow(QMainWindow):
 
         self.botonAgregar = QPushButton("Agregar nuevo registro")
         self.botonGuardar = QPushButton("Guardar")
+
+        self.botonActualizar = QPushButton("Actualizar registro")
+        self.botonBorrar = QPushButton("Borrar registro")
   
         fila1.addWidget(etiqueta1)
         fila1.addWidget(self.campo1)
@@ -59,7 +63,8 @@ class MainWindow(QMainWindow):
         fila7.addWidget(self.botonAgregar)
         fila7.addWidget(self.botonGuardar)
 
-
+        fila8.addWidget(self.botonActualizar)
+        fila8.addWidget(self.botonBorrar)
 
         contenedor.addLayout(fila1)
         contenedor.addLayout(fila2)
@@ -68,6 +73,7 @@ class MainWindow(QMainWindow):
         contenedor.addLayout(fila5)
         contenedor.addLayout(fila6)
         contenedor.addLayout(fila7)
+        contenedor.addLayout(fila8)
 
         widget = QWidget()
         widget.setLayout(contenedor)

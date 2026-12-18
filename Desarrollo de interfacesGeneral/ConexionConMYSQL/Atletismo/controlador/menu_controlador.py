@@ -8,21 +8,29 @@ from controlador.inscripciones_controlador import Controller as I_Controller
 
 class Controller:
 
-    def __init__(self, ventana):
+    def __init__(self, ventana, interfaz):
 
-        self.v = ventana #dentro de def __init__ utilizo ventana. 
+        self.v = ventana #dentro de def __init__ utilizo ventana.
+        self.i = interfaz 
 
-        ventana.pushButton.clicked.connect(self.abrirCorredor)
+        ventana.pushButton.clicked.connect(self.abrirCarreras)
         ventana.pushButton_2.clicked.connect(self.abrirInscripcion)
+        ventana.pushButton_5.clicked.connect(self.cerrar)
 
 
-    def abrirCorredor(self):
+    def cerrar(self):
+
+        self.i.close()
+
+    def abrirCarreras(self):
 
         self.ventanaC = QMainWindow()
 
         self.ui = C_MainWindow()
         self.ui.setupUi(self.ventanaC)
 
+        self.ventanaC.setWindowTitle("Carreras")
+        
         self.controlador = C_Controller(self.ui)
 
         self.ventanaC.show()
@@ -34,6 +42,8 @@ class Controller:
 
         self.ui = I_MainWindow()
         self.ui.setupUi(self.ventanaI)
+        
+        self.ventanaI.setWindowTitle("Inscripción")
     
         self.controlador = I_Controller(self.ui)
 

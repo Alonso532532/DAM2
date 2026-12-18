@@ -26,3 +26,23 @@ def insertar_registros(nombre, precio, unidades, tipo):
     cursor.execute(sql,datos)
     # El commit guarda los cambios en la BBDD
     con.commit()
+
+def actualizar_registro(nombre, precio, unidades, tipo, id):
+    con = conectar()
+    cursor = con.cursor()
+    sql = "update piezas set Nombre = %s, Precio = %s, Unidades = %s, Tipo = %s where Id = %s"
+    # Guardo los datos mandados en una sola variable
+    datos = (nombre, precio, unidades, tipo, id)
+    cursor.execute(sql,datos)
+    # El commit guarda los cambios en la BBDD
+    con.commit()
+
+def borrar_registro(id):
+    con = conectar()
+    cursor = con.cursor()
+    sql = "delete from piezas where id = %s"
+    # Guardo los datos mandados en una sola variable
+    datos = (id,)
+    cursor.execute(sql,datos)
+    # El commit guarda los cambios en la BBDD
+    con.commit()

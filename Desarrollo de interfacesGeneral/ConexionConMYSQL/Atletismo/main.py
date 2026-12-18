@@ -10,7 +10,9 @@ ventana = QMainWindow()
 ui = Ui_MainWindow()
 ui.setupUi(ventana)
 
-controlador = Controller(ui)
+ventana.setWindowTitle("Gestión de Atletismo")
+
+controlador = Controller(ui, ventana)
 
 QLocale.setDefault(QLocale(QLocale.Language.Spanish, QLocale.Country.Spain))
 

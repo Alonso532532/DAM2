@@ -1,7 +1,9 @@
 from modelo.piezasdb import (
     obtener_piezas,
     obtener_tipos,
-    insertar_registros
+    insertar_registros,
+    actualizar_registro,
+    borrar_registro
 )
 from PyQt6.QtWidgets import QMessageBox
 from PyQt6.QtCore import QLocale
@@ -25,9 +27,12 @@ class Controller:
         ventana.boton2.clicked.connect(self.ant)
         ventana.boton3.clicked.connect(self.sig)
         ventana.boton4.clicked.connect(self.ult)
+
         ventana.botonAgregar.clicked.connect(self.limpiar_campos)
         ventana.botonGuardar.clicked.connect(self.guardar)
 
+        ventana.botonActualizar.clicked.connect(self.actualizar)
+        ventana.botonBorrar.clicked.connect(self.borrar)
 
         self.cargar_combobox()
         self.cargar_datos_db()
@@ -118,6 +123,40 @@ class Controller:
         msg.setWindowTitle("Aviso")
         msg.setText("Registro añadido")
         msg.exec()
+
+    def actualizar(self):
+        if self.v.campo3.hasAcceptableInput():
+            precio_mysql=float(self.v.campo3.text().replace(".","").replace(",", "."))
+        else:
+            msg=QMessageBox()
+            msg.setWindowTitle("Aviso")
+            msg.setText("Número fuera de los límites")
+            msg.exec()
+            return
+
+        if self.v.campo4.hasAcceptableInput():
+            unidades=int(self.v.campo4.text())
+        else:
+            msg=QMessageBox()
+            msg.setWindowTitle("Aviso")
+            msg.setText("Número fuera de los límites")
+            msg.exec()
+            return
+
+        actualizar_registro(self.v.campo2.text(), precio_mysql, unidades, self.v.campo5.currentIndex()+1, self.v.campo1.text())
+        self.cargar_datos_db()
+        self.primero()
+
+    def borrar(self):
+        msg=QMessageBox(self.v)
+        msg.setWindowTitle("Confirmación")
+        msg.setText("¿Seguro que quieres eliminarlo?")
+        msg.setStandardButtons(QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.No)
+        if msg.exec() == QMessageBox.StandardButton.Yes:
+            borrar_registro(self.v.campo1.text())
+            self.cargar_datos_db()
+            self.primero()
+        
 
     #insertar_registros(self.v.campo2.text(), self.v.campo3.text(), self.v.campo4.text(), self.v.campo5.currentIndex()+1)
     
